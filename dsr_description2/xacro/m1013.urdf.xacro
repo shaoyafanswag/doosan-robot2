@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="m1013" >
-
+    <group name="m1013_arm">
+      <chain base_link="base_link" tip_link="link_6" />
+    </group>
   <xacro:arg name="color"   default="white"/>
   <xacro:arg name="gripper" default="none"/>
   <xacro:arg name="namespace" default=""/>

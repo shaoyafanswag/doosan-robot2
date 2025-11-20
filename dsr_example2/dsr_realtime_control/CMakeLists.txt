@@ -20,11 +20,14 @@ SET( COMMON_LIB_FILES
   ../../dsr_common2/lib
 )
 
+set(EIGEN3_INCLUDE_DIR "/usr/include/eigen3")
+
 include_directories(
   include
   ${Boost_INCLUDE_DIRS}
   ${COMMON_INC_FILES}
   ${EIGEN3_INCLUDE_DIRS}
+  ${EIGEN3_INCLUDE_DIR}
 )
 
 LINK_LIBRARIES(DRFL PocoFoundation PocoNet)

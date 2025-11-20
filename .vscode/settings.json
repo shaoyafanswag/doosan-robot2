@@ -149,5 +149,7 @@
         ".vscode",
         ".vscode-insiders",
         ".devcontainer/devcontainer.json"
-    ]
+    ],
+    "cmake.sourceDirectory": "/home/vinn/ros2_ws/src/doosan-robot2/dsr_common2",
+    "commentTranslate.multiLineMerge": true
 }

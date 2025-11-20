@@ -10,16 +10,18 @@ def include_launch_description(context):
     """런치 시점에서 model 값을 평가하고, 패키지 경로를 찾은 후 launch 파일 실행"""
     model_value = LaunchConfiguration('model').perform(context)
 
-    # 패키지 이름 생성
+    # Package name creation
     package_name_str = f"dsr_moveit_config_{model_value}"
 
-    # FindPackageShare 평가
+    # FindpackageShare Evaluation
     package_path_str = FindPackageShare(package_name_str).perform(context)
 
-    print("패키지 이름:", package_name_str)
-    print("패키지 경로:", package_path_str)
+    # print ("Package name:", package_name_str)
+    # print ("Package path:", package_path_str)
+    print("package_name_str:", package_name_str)
+    print("package_path_str:", package_path_str)
 
-    # launch 파일 경로
+    # Launch file path
     included_launch_file_path = os.path.join(package_path_str, 'launch', 'start.launch.py')
 
     # IncludeLaunchDescription 반환
@@ -48,7 +50,7 @@ def generate_launch_description():
         DeclareLaunchArgument('rt_host', default_value='192.168.137.50', description='ROBOT_RT_IP'),
     ]
 
-    # OpaqueFunction을 사용하여 런치 시점에서 동적으로 경로를 계산하고 launch 포함
+    # OPAQUENCTION uses dynamically calculated routes at the time of launch and includes Launch
     included_launch = OpaqueFunction(function=include_launch_description)
 
     return LaunchDescription(ARGUMENTS + [included_launch])

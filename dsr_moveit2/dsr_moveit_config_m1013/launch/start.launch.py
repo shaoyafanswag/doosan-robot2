@@ -27,10 +27,10 @@ from moveit_configs_utils import MoveItConfigsBuilder
 
 
 def rviz_node_function(context):
-    """런치 시점에서 model 값을 평가하고, 패키지 경로를 찾은 후 launch 파일 실행"""
+    """At the time of lunch, the MODEL value is evaluated, the package path is found and the LAUNCH file is executed"""
     model_value = LaunchConfiguration('model').perform(context)
 
-    # 패키지 이름 생성
+    # Package name creation
     model_value_str = f"{model_value}"
     package_name_str = f"dsr_moveit_config_{model_value}"
 
@@ -44,7 +44,7 @@ def rviz_node_function(context):
     moveit_config = (
         MoveItConfigsBuilder(model_value_str, "robot_description", package_name_str)
         .robot_description(file_path=f"config/{model_value}.urdf.xacro")
-        .robot_description_semantic(file_path="config/dsr.srdf")
+        .robot_description_semantic(file_path=f"config/{model_value}.srdf")
         .trajectory_execution(file_path="config/moveit_controllers.yaml")
         .to_moveit_configs()
     )
@@ -85,7 +85,7 @@ def generate_launch_description():
         DeclareLaunchArgument('host',  default_value = '127.0.0.1', description = 'ROBOT_IP'       ),
         DeclareLaunchArgument('port',  default_value = '12345',     description = 'ROBOT_PORT'     ),
         DeclareLaunchArgument('mode',  default_value = 'virtual',   description = 'OPERATION MODE' ),
-        DeclareLaunchArgument('model', default_value = 'm0617',     description = 'ROBOT_MODEL'    ),
+        DeclareLaunchArgument('model', default_value = 'm1013',     description = 'ROBOT_MODEL'    ),
         DeclareLaunchArgument('color', default_value = 'white',     description = 'ROBOT_COLOR'    ),
         DeclareLaunchArgument('gui',   default_value = 'false',     description = 'Start RViz2'    ),
         DeclareLaunchArgument('gz',    default_value = 'false',     description = 'USE GAZEBO SIM'    ),
@@ -137,7 +137,7 @@ def generate_launch_description():
             {"gripper": "none"      },
             {"mobile":  "none"      },
             {"rt_host":  LaunchConfiguration('rt_host')      },
-            #parameters_file_path       # 파라미터 설정을 동일이름으로 launch 파일과 yaml 파일에서 할 경우 yaml 파일로 셋팅된다.    
+            #Parameters_file_path # If you do the parameter setting in the Launch file and yaml file in the same name, it will be set as the YAML file.    
         ],
         output="screen",
     )
